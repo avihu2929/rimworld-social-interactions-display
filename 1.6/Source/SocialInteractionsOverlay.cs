@@ -26,7 +26,7 @@ public class SocialInteractionsOverlay : MapComponent
         var settings = SocialInteractionsMod.Settings;
         if (!settings.OverlayEnabled) return;
 
-        ref Rect rect = ref settings.OverlayRect;
+        Rect rect = settings.OverlayRect;
 
         if (rect.width <= 0 || rect.height <= 0)
             rect = new Rect(20, 20, 400, 250);
@@ -37,6 +37,8 @@ public class SocialInteractionsOverlay : MapComponent
         var resizeHandleRect = new Rect(rect.xMax - ResizeHandleSize, rect.yMax - ResizeHandleSize, ResizeHandleSize, ResizeHandleSize);
 
         HandleInput(ref rect, dragHandleRect, resizeHandleRect);
+
+        settings.OverlayRect = rect;
 
         bool isMouseOver = Mouse.IsOver(rect);
 
